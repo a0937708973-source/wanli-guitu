@@ -21,48 +21,28 @@ ol,ul{list-style:none}
 .museum::after{content:"";position:absolute;inset:0;
   background:linear-gradient(90deg,#1c0a0855,rgba(28,10,7,.64) 26%,rgba(26,10,7,.85) 39% 61%,rgba(28,10,7,.64) 74%,#1c0a0855),
   linear-gradient(#150b0852,#26100c0a 35%,#140a0766)}
-/* The handscroll and the calligraphy scale independently within one viewport. */
-.cover{position:relative;isolation:isolate;overflow:hidden;height:100vh;height:100dvh;container-type:size;
-  color:#fff0ce;background:radial-gradient(ellipse at 45% 55%,#811513,#5c0808 63%,#360505)}
-.cover::before{content:"";position:absolute;inset:0;background:url("assets/paper.svg");opacity:.24;mix-blend-mode:soft-light}
-.scroll-art,.scroll-art img,.cover::after{position:absolute;inset:0;width:100%;height:100%}
-.scroll-art img{object-fit:cover;object-position:50% 44%}
-.cover::after{content:"";pointer-events:none;
-  background:linear-gradient(90deg,#33010435,transparent 52%),linear-gradient(0deg,#1a05064a,transparent 13%)}
-.cover-copy{position:absolute;z-index:1;left:22.8%;top:43%;transform:translate(-50%,-50%);text-align:center;mix-blend-mode:screen;
-  width:40em;font-size:min(1vw,2.85vh);font-size:min(1cqw,2.85cqh);white-space:nowrap}
-.kicker{display:flex;align-items:center;justify-content:center;gap:.58em;
-  font-size:1.38em;letter-spacing:.17em;color:#f5cd8e;line-height:1.45;font-weight:570}
-.kicker span{font:1.33em/1 Georgia,serif;letter-spacing:.04em}
-.kicker::before,.kicker::after{content:"";height:1px;width:3.25em;margin-inline:.38em;
-  background:linear-gradient(90deg,transparent,#ecc186)}
-.kicker::after{transform:rotate(180deg)}
-.cover h1{margin:1.75em 0 1.3em;font-size:inherit;transform:rotate(-3deg)}
-.cover h1 img{width:100%;filter:sepia(.4) saturate(1.5) brightness(.99)}
-.imprint{position:absolute;right:.55em;top:4.15em;width:2.1em;transform:rotate(4deg);
-  border:1px solid #fac789b0;border-radius:7%}
-.cover-copy p{font:550 1.7em/1.7 var(--serif);letter-spacing:.05em;text-indent:.5em;text-shadow:0 1px 5px #390602}
-@media(min-aspect-ratio:21/10){
-  .scroll-art{left:auto;width:210vh;width:210cqh;mask-image:linear-gradient(90deg,transparent,#000 22%)}
-  .cover-copy{left:calc(50% - 56vh);left:calc(50% - 56cqh)}
+/* Keep the supplied poster intact on desktop. On narrow screens, frame
+   the collage and its original lettering separately from the same file. */
+.cover{--poster:url("assets/collage.webp");position:relative;isolation:isolate;overflow:hidden;
+  height:100vh;height:100dvh;background:#3b0006}
+.cover h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cover h1 span{display:block}
+.cover::before,.cover::after{content:"";position:absolute;inset:0;background:var(--poster) center/contain no-repeat}
+.cover::before{background-size:cover;filter:blur(30px) brightness(.56);transform:scale(1.12)}
+@media screen and (max-aspect-ratio: 6/5){
+  .cover{background:linear-gradient(#560610 42%,#380006 92%)}
+  .cover::before{transform:none;filter:none;inset:0 0 auto;height:62%;background-size:max(100vw,187vh) auto;
+    background-size:max(100vw,187dvh) auto;background-position:51% top;mask-image:linear-gradient(#000 85%,transparent)}
+  .cover::after{inset:auto 0 0;margin:auto;width:min(100%,118vh);width:min(100%,118dvh);mix-blend-mode:lighten;aspect-ratio:2.94;
+    background-size:150% auto;background-position:left bottom;
+    clip-path:polygon(0 0,84% 0,84% 10%,100% 10%,100% 100%,0 100%);
+    mask-image:linear-gradient(transparent,#000 1% 88%,transparent),linear-gradient(90deg,transparent,#000 6% 93%,transparent);
+    mask-composite:intersect}
 }
-@media(max-aspect-ratio:5/3) and (min-aspect-ratio:11/10){
-  .scroll-art{top:auto;height:62vw;height:62cqw;max-height:100%;
-    mask-image:linear-gradient(transparent,#000 16%)}
-  .scroll-art img{object-position:36% 50%}
-  .cover-copy{top:40%;left:22.5%}
+@media screen and (max-aspect-ratio: 9/10){
+  .cover::after{bottom:clamp(6%,calc(18dvh - 10vw),15%)}
 }
-@media(max-aspect-ratio:11/10){
-  .scroll-art{top:auto;height:197vw;height:197cqw;max-height:100%;
-    mask-image:linear-gradient(transparent,#000 11%)}
-  .scroll-art img{object-position:50% 54%}
-  .cover-copy{left:50%;top:clamp(20%,calc(31% - 12vw),26%);
-    font-size:min(2.18vw,1.37vh);font-size:min(2.18cqw,1.37cqh)}
-  .cover-copy p{font-size:1.8em}
-  .kicker{font-size:1.57em}
-  .cover::after{background:linear-gradient(0deg,#2104025c,transparent 9%)}
-}
-@media print{.cover{height:42.1875vw}}
+@media print{.cover{height:56.2747vw}}
 .flourish{display:flex;justify-content:center;align-items:center;color:var(--gold)}
 .flourish::before,.flourish::after{content:"";height:1px;background:linear-gradient(90deg,transparent,currentColor)}
 .flourish::after{transform:scaleX(-1)}
@@ -70,7 +50,7 @@ article{padding-top:1px}
 .flourish{margin:3.2em auto 2.25em;gap:.85em}
 .flourish svg{width:3.2em}
 .flourish::before,.flourish::after{width:4.5em;opacity:.7}
-article section>p{width:var(--col);margin:1.24em auto;line-height:2.02;letter-spacing:.043em;
+article section>p{ text-indent:2em;width:var(--col);margin:1.24em auto;line-height:2.02;letter-spacing:.043em;
   text-align:justify;line-break:strict;overflow-wrap:break-word;text-wrap:pretty;text-shadow:0 1px 5px rgba(0,0,0,.65)}
 article section>p:last-child{margin-bottom:0}
 h2{display:flex;flex-direction:column;align-items:center;gap:.47em;margin:2.45em 0 1.16em;color:#ffe1a9;
@@ -125,8 +105,8 @@ sup{vertical-align:super;line-height:0;letter-spacing:0;font:normal .64em/0 var(
 sup a{color:#f5c890;text-decoration:none;margin-left:.18em}
 .paper sup{font-size:.85em}
 sup a:hover{text-decoration:underline}
-#research p{font:14px/1.85 var(--sans);color:#e3c5a8;margin:1em 0}
-#research p b{display:block;margin-bottom:.3em;color:#ffdfa9}
+#research p{text-indent:2em;font:14px/1.85 var(--sans);color:#e3c5a8;margin:1em 0}
+#research p b{display:block;text-indent:0;margin-bottom:.3em;color:#ffdfa9}
 #references summary{padding:.6em 0}
 #references a:focus-visible{outline-color:#efd78f}
 @media(max-width:430px){
