@@ -7,7 +7,7 @@
 <title>万里归途｜一件流失文物，究竟要走多久才能回家？</title>
 <meta name="description" content="从北宋皇陵的两件石雕头像，到分两次回国的三卷战国帛书。循着文物留下的线索，追问一段归途从何时算起，又在哪一天结束。">
 <link rel="icon" href="assets/ding.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=chapters">
 <link rel="stylesheet" href="charts.css">
 <script src="app.js" defer></script>
 </head>
@@ -21,7 +21,8 @@
   </g>
  </symbol></defs></svg>
 <main>
-<header class="cover">
+<header class="cover" id="cover">
+<div class="album"><div class="frontispiece" aria-hidden="true"></div><nav class="chapters" aria-label="章节导航"><a href="#prologue"><b>序</b>国宝归来</a><a href="#origins"><b>壹</b>山海之外</a><a href="#years"><b>贰</b>离散岁月</a><a href="#ways"><b>叁</b>回家路径</a><a href="#changes"><b>肆</b>归途之变</a><a href="#ending"><b>终</b>文物重逢</a></nav></div>
   <h1>万里归途<span>一件流失文物，究竟要走多久才能回家？</span></h1>
 </header>
 <article>
@@ -405,5 +406,10 @@
     <div>美编：王霄桐 文澔然 张亦可</div>
   </div>
 </footer>
-</body>
+<a class="home-link" href="#cover" hidden aria-label="返回封面目录">目录</a>
+<script>
+(()=>{const link=document.querySelector('.home-link'),cover=document.querySelector('.cover');
+const sync=()=>link.hidden=cover.getBoundingClientRect().bottom>1;
+addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);sync()})();
+</script></body>
 </html>

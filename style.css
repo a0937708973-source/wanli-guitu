@@ -21,28 +21,39 @@ ol,ul{list-style:none}
 .museum::after{content:"";position:absolute;inset:0;
   background:linear-gradient(90deg,#1c0a0855,rgba(28,10,7,.64) 26%,rgba(26,10,7,.85) 39% 61%,rgba(28,10,7,.64) 74%,#1c0a0855),
   linear-gradient(#150b0852,#26100c0a 35%,#140a0766)}
-/* Keep the supplied poster intact on desktop. On narrow screens, frame
-   the collage and its original lettering separately from the same file. */
-.cover{--poster:url("assets/collage.webp");position:relative;isolation:isolate;overflow:hidden;
-  height:100vh;height:100dvh;background:#3b0006}
+/* A centered exhibition print within the opening viewport. */
+.cover{--poster:url("assets/collage.webp");position:relative;display:grid;place-items:center;isolation:isolate;
+ height:100vh;height:100svh;background:linear-gradient(#16070547,#21090630 70%,transparent)}
 .cover h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cover h1 span{display:block}
-.cover::before,.cover::after{content:"";position:absolute;inset:0;background:var(--poster) center/contain no-repeat}
-.cover::before{background-size:cover;filter:blur(30px) brightness(.56);transform:scale(1.12)}
-@media screen and (max-aspect-ratio: 6/5){
-  .cover{background:linear-gradient(#560610 42%,#380006 92%)}
-  .cover::before{transform:none;filter:none;inset:0 0 auto;height:62%;background-size:max(100vw,187vh) auto;
-    background-size:max(100vw,187dvh) auto;background-position:51% top;mask-image:linear-gradient(#000 85%,transparent)}
-  .cover::after{inset:auto 0 0;margin:auto;width:min(100%,118vh);width:min(100%,118dvh);mix-blend-mode:lighten;aspect-ratio:2.94;
-    background-size:150% auto;background-position:left bottom;
-    clip-path:polygon(0 0,84% 0,84% 10%,100% 10%,100% 100%,0 100%);
-    mask-image:linear-gradient(transparent,#000 1% 88%,transparent),linear-gradient(90deg,transparent,#000 6% 93%,transparent);
-    mask-composite:intersect}
+.cover{--rail:clamp(44px,10svh,108px);--pad:clamp(7px,1.05vw,19px)}
+.album{width:min(93vw,calc(146svh - 6px),max(72vw,1180px));background:linear-gradient(120deg,#843828,#480d0a 45%,#702016);
+border:1px solid #c99d69;border-radius:14px;overflow:hidden;box-shadow:0 16px 52px #10040199}
+.frontispiece{position:relative;margin:var(--pad);aspect-ratio:1267/713;background:var(--poster) center/100% 100% no-repeat;outline:1px solid #d2a46e;outline-offset:3px}
+.chapters{display:grid;grid-template-columns:repeat(6,1fr);align-items:center;gap:1%;padding:0 3%;height:var(--rail);container-type:inline-size;background:linear-gradient(105deg,#f7ead2,#fffaf0,#f4e5c9);border-top:2px solid #bd9761}
+.chapters a{display:flex;align-items:center;justify-content:center;gap:.54em;white-space:nowrap;color:#542316;text-decoration:none;border:1px solid #b18b5e;border-radius:99px;min-height:2.7em;font:650 min(1.65cqw,24px)/1.35 var(--serif)}
+.chapters b{font:400 1.3em/1 var(--brush);color:#92261c}
+.chapters a:is(:first-child,:hover,:focus-visible){background:#83241c;color:#fff6dd;border-color:#83241c}
+.chapters a:is(:first-child,:hover,:focus-visible) b{color:#ffdc99}
+.chapters a:focus-visible{outline:2px solid #50170c}
+article section{scroll-margin-top:26px}
+.home-link{position:fixed;right:2%;bottom:6%;z-index:5;padding:11px 16px;border-radius:35px;background:#541611f5;border:1px solid #cc9d60;color:#ffdfae;text-decoration:none;font:600 15px/1.4 var(--serif)}
+.home-link:hover{background:#922c20}
+@media(max-width:1050px){.home-link{writing-mode:vertical-rl;right:2px;bottom:8px;font-size:12px;padding:9px 4px}.chapters a{font-size:2cqw;gap:.26em}}
+@media(max-height:490px) and (orientation:landscape){.cover{--pad:7px}.album{width:min(94vw,calc(170svh - 86px))}.chapters a{font-size:2.1cqw}}
+@media(max-aspect-ratio:1/1) and (max-width:940px){
+ .cover{--rail:clamp(100px,15svh,150px)}
+ .album{width:min(94vw,calc((92svh - var(--rail))*.8))}
+ .chapters{grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 2.5%}
+ .chapters a{font-size:clamp(12px,3.75cqw,20px);min-height:3em;gap:.27em}
+ .frontispiece{aspect-ratio:4/5;background:linear-gradient(#580610 55%,#370006)}
+
+ .frontispiece::before,.frontispiece::after{content:"";position:absolute;inset:0;background:var(--poster) no-repeat}
+ .frontispiece::before{height:68%;background-size:257% auto;background-position:51% top;mask-image:linear-gradient(#000 81%,transparent)}
+ .frontispiece::after{top:auto;bottom:3%;aspect-ratio:2.94;background-size:150% auto;background-position:left bottom;
+ clip-path:polygon(0 0,84% 0,84% 10%,100% 10%,100% 100%,0 100%);mix-blend-mode:lighten}
 }
-@media screen and (max-aspect-ratio: 9/10){
-  .cover::after{bottom:clamp(6%,calc(18dvh - 10vw),15%)}
-}
-@media print{.cover{height:56.2747vw}}
+@media print{.cover{height:auto}.album{width:94%}.home-link{display:none}}
 .flourish{display:flex;justify-content:center;align-items:center;color:var(--gold)}
 .flourish::before,.flourish::after{content:"";height:1px;background:linear-gradient(90deg,transparent,currentColor)}
 .flourish::after{transform:scaleX(-1)}
